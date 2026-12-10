@@ -34,6 +34,16 @@ module.exports = {
 					from: './sitemap.xml',
 					to: 'sitemap.xml'
 				},
+				// Requested at these exact root paths by clients that do not read
+				// the <link rel="icon"> SVG.
+				{
+					from: './favicon.ico',
+					to: 'favicon.ico'
+				},
+				{
+					from: './apple-touch-icon.png',
+					to: 'apple-touch-icon.png'
+				},
 				{
 					from: './assets',
 					to: 'assets',

@@ -54,6 +54,7 @@ jobs:
               if(!types.includes(t)) { console.error('::error::JSON-LD @graph missing '+t); process.exit(1); }
           "
           for f in sitemap.xml robots.txt d3host.txt d3host.adblock \
+                   favicon.ico apple-touch-icon.png \
                    css/index.css \
                    js/index.js js/pagead.js js/widget/ads.js assets/btcpay/pay.svg; do
             [ -s "dist/$f" ] || fail "dist/$f missing or empty"

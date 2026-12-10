@@ -85,7 +85,13 @@
 	<link rel="preconnect" href="https://s.turtlecute.org" crossorigin>
 
     <script async src="https://s.turtlecute.org/assets/index-B7xKq2Lp.js" data-website-id="4eaed2d0-1d01-44b6-9381-d1f4a80a99fc"></script>
+	<%# The .ico is for clients that cannot read an SVG icon: DuckDuckGo's icon
+		service, Bing, older Safari. sizes="32x32" keeps Chrome and Firefox on the
+		SVG below. Root-relative on purpose, so html-loader leaves both URLs alone;
+		CopyWebpackPlugin puts the files in the dist root. %>
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
 	<link rel="icon" href="./assets/<%=page%>/icon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<% if (typeof canonical !== 'undefined' && canonical) { %><link rel="canonical" href="<%= canonical %>"><% } %>
     <title><%= title %></title>
   	<meta name="author" content="Turtlecute">
