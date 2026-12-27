@@ -120,15 +120,30 @@
             </section>
             <section>
                 <div class="notice_stack">
-                    <a href="mailto:turtlecute@proton.me?subject=Sponsorship%20inquiry%20for%20turtlecute.org" class="reach_box" data-umami-event="Collab CTA click" aria-label="This banner space is available for sponsorship. Reach an audience that cares about privacy. Contact turtlecute@proton.me to become a sponsor.">
-                        <span class="reach_text">
-                            <b>This space is available for sponsorship</b>
-                            <span class="reach_sub">Reach an audience that cares about privacy.</span>
+                    <%# Static markup, inline icons, no request: there is nothing here for a
+                        blocker to block. Keep it free of blob:, data: and role="link", which
+                        the lists hide on this whole site. %>
+                    <a class="hub_box" href="https://apps.turtlecute.org/" target="_blank" rel="noopener noreferrer" data-umami-event="Apps site click">
+                        <b class="hub_title">Want apps that <span>respect your privacy?</span></b>
+                        <span class="hub_text">I built 12. All free, open source, and tracker-free.</span>
+                        <span class="hub_cta">apps.turtlecute.org
+                            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M3 13 13 3M3 3h10v10" />
+                            </svg>
                         </span>
-                        <span class="reach_cta">turtlecute@proton.me
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
-                                <path stroke="none" d="M0 0h24v24H0z" />
-                                <path d="M5 12h14M13 18l6-6-6-6" /></svg>
+                        <span class="sr-only">(opens in a new tab)</span>
+                        <span class="hub_icons" aria-hidden="true">
+                            <svg viewBox="18 18 72 72">
+                                <path fill="#7FD8E4" d="M54 29S36 48.5 36 62a18 18 0 0 0 36 0C72 48.5 54 29 54 29Z" />
+                            </svg>
+                            <svg viewBox="18 18 72 72">
+                                <path fill="#FFF" d="M54 30a24 24 0 0 0 0 48 10 24 0 0 1 0-48Z" />
+                                <path fill="#1B1D20" d="M54 30a10 24 0 0 0 0 48 24 24 0 0 0 0-48Z" />
+                            </svg>
+                            <svg viewBox="18 18 72 72">
+                                <path fill="#FFF" fill-rule="evenodd" d="M36 37H72A6 6 0 0 1 78 43V65A6 6 0 0 1 72 71H36A6 6 0 0 1 30 65V43A6 6 0 0 1 36 37ZM34 41L47.69 50.58A9 9 0 0 1 60.31 50.58L74 41V45L62.19 53.27A9 9 0 1 1 45.81 53.27L34 45Z" />
+                                <circle fill="#FFF" cx="54" cy="57" r="6.5" />
+                            </svg>
                         </span>
                     </a>
                     <p class="i_box _warn">

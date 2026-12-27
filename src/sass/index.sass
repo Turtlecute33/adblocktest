@@ -74,61 +74,122 @@ main
 	flex-direction: column
 	gap: var(--sp-3)
 	padding: var(--sp-3) var(--sp-1) var(--sp-1)
-// The sponsorship ask. Not .collab_*: turtlecute.org##.collab_wrap was in EasyList.
-.reach_box
-	display: flex
-	align-items: center
-	justify-content: space-between
-	gap: var(--sp-2) 1.25rem
-	flex-wrap: wrap
+// Link to apps.turtlecute.org. The font holds only the letters of .hub_title.
+// If that text changes, make it again from Redaction-Regular (OFL):
+// pyftsubset Redaction-Regular.woff2 --text="..." --layout-features=kern,liga --no-hinting --flavor=woff2
+@font-face
+	font-family: "Redaction"
+	src: url("../fonts/redaction-heading.woff2") format("woff2")
+	font-display: swap
+.hub_box
+	display: block
+	position: relative
+	isolation: isolate
+	overflow: hidden
 	padding: 1.5rem 1.75rem
 	border-radius: var(--r-lg)
-	background: var(--bg2)
-	border: 1px dashed var(--brd)
-	color: var(--txt)
-	text-decoration: none
-	transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease
-	.reach_text
-		min-width: 0
-		display: flex
-		flex-direction: column
-		gap: .25rem
-		b
-			font-size: 1.15rem
-		.reach_sub
-			font-size: .9rem
-			opacity: .75
-	.reach_cta
-		display: inline-flex
-		align-items: center
-		gap: .45rem
-		max-width: 100%
-		overflow-wrap: anywhere
-		font-size: .95rem
-		font-weight: 600
-		color: var(--info-ac)
-		svg
-			flex-shrink: 0
-			width: 1.15rem
-			height: 1.15rem
-			transition: transform .2s ease
-	&:hover, &:focus-visible
-		transform: translateY(-1px)
-		border-color: var(--info-ac)
-		box-shadow: var(--shadow)
-		.reach_cta svg
-			transform: translateX(3px)
+	background: linear-gradient(112deg, #fff1db, #ffdac0)
+	color: #54392b
+	letter-spacing: normal
+	&:hover
+		opacity: 1
+	// Set here too: PurgeCSS drops the global *:focus-visible rule.
 	&:focus-visible
 		outline: 2px solid var(--focus)
 		outline-offset: 3px
+	&:hover, &:focus-visible
+		.hub_cta
+			border-color: #69412e
+			background: #fff9ef
 	@media (max-width: 40em)
-		flex-direction: column
-		align-items: flex-start
-		padding: 1.15rem 1.25rem
-		.reach_text b
-			font-size: 1.02rem
-		.reach_text .reach_sub
-			font-size: .82rem
+		padding: 1.125rem 1.25rem
+	@media (max-width: 21em)
+		padding-left: .875rem
+		padding-right: .875rem
+.hub_title
+	display: block
+	font: 400 clamp(1.5625rem, 3.45vw, 2.0625rem)/1.1 "Redaction", Georgia, serif
+	letter-spacing: -.043em
+	color: #322016
+	@media (max-width: 40em)
+		font-size: clamp(1.5rem, 8vw - .16rem, 1.9375rem)
+		line-height: 1.04
+		>span
+			display: block
+.hub_text
+	display: block
+	max-width: 72%
+	margin-top: .6875rem
+	font-size: clamp(.9375rem, 1.8vw, 1.0625rem)
+	line-height: 1.42
+	@media (max-width: 40em)
+		max-width: none
+		margin-top: .75rem
+		font-size: clamp(.9375rem, 4.5vw, 1rem)
+		text-wrap: balance
+.hub_cta
+	display: flex
+	align-items: center
+	gap: 5px
+	width: fit-content
+	margin-top: .875rem
+	padding: 4px 9px
+	border: 1px solid #8e614c80
+	border-radius: 20px
+	background: #fff9ef7a
+	color: #532d1b
+	font-size: .75rem
+	font-weight: 500
+	line-height: 1rem
+	@media (max-width: 40em)
+		margin-top: 1.125rem
+.hub_icons
+	position: absolute
+	z-index: -1
+	top: 0
+	right: 6%
+	display: flex
+	align-items: center
+	justify-content: center
+	width: 22%
+	height: 100%
+	@media (max-width: 40em)
+		top: auto
+		bottom: 5px
+		right: 7%
+		width: min(27%, 116px)
+		height: 60px
+	@media (max-width: 21em)
+		right: 5%
+		width: 24%
+	svg
+		position: absolute
+		width: 44%
+		border-radius: 27.8%
+		box-shadow: 0 10px 16px #50271136
+		&:nth-child(1)
+			background: linear-gradient(135deg, #1b6e7a, #134650 55%, #0f2a2e)
+			transform: translate(-65%, 9%) rotate(-17deg)
+		&:nth-child(2)
+			background: linear-gradient(135deg, #ff7a45, #ff6025 55%, #e04a12)
+			transform: translate(65%, 9%) rotate(17deg)
+			animation-delay: .4s
+		&:nth-child(3)
+			background: linear-gradient(135deg, #3f51b5, #2d3a8c 55%, #1d2559)
+			transform: translateY(-8%)
+			animation-delay: .25s
+@media (prefers-reduced-motion: no-preference)
+	.hub_icons svg
+		animation: hub_lift 1.1s ease-in-out .1s
+	.hub_cta svg
+		transition: transform .2s
+	.hub_box:hover .hub_cta svg
+		transform: translate(2px, -2px)
+@keyframes hub_lift
+	0%, 100%
+		translate: 0 0
+	45%
+		translate: 0 -8px
 // One info bar, two variants: _warn for the test caveat, _info for the star ask
 .i_box
 	display: flex

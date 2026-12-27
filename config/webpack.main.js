@@ -109,7 +109,7 @@ module.exports = {
 				type: 'asset/resource'
 			},
 			{
-				test: /\.webp$/i,
+				test: /\.(webp|woff2)$/i,
 				type: 'asset/inline'
 			},
 			{
